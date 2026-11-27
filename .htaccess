@@ -15,6 +15,17 @@
   </IfModule>
 </FilesMatch>
 
+# This site is already installed. Block the Drupal installer so that future
+# installer vulnerabilities cannot be reached through the web server.
+<Files "install.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+  </IfModule>
+</Files>
+
 # Don't show directory listings for URLs which map to a directory.
 Options -Indexes
 
